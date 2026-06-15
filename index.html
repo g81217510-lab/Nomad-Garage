@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة قطع غيار الورشة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+        <div class="intro-card">
+            <img class="intro-logo" id="introLogo" src="assets/los-santos-customs.png" alt="Los Santos Customs">
+            <div class="intro-fallback" id="introFallback">
+                <div class="intro-fallback-title">Los Santos</div>
+                <div class="intro-fallback-subtitle">CUSTOMS</div>
+            </div>
+            <div class="intro-actions" role="group" aria-label="اختيار الواجهة">
+                <button class="intro-action-btn" id="introBuyerBtn" type="button">
+                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                    الأسعار
+                </button>
+                <button class="intro-action-btn" id="introAdminBtn" type="button">
+                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                    لوحة التحكم
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> نظام إدارة قطع الغيار</h1>
+            <img class="header-logo" src="assets/los-santos-customs.png" alt="Los Santos Customs" onerror="this.style.display='none'">
+            <p class="subtitle">ورشة حفظ سياراتك</p>
+        </header>
+
+        <nav class="top-nav">
+            <button class="tab-btn active" id="buyerTab" type="button">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                واجهة المشتري
+            </button>
+            <button class="tab-btn" id="adminTab" type="button">
+                <i class="fa-solid fa-user-gear" aria-hidden="true"></i>
+                واجهة الإدارة
+            </button>
+        </nav>
+
+        <section class="view view-visible" id="buyerView" aria-label="واجهة المشتري">
+            <div class="buyer-toolbar">
+                <div class="segmented" role="group" aria-label="نوع السعر">
+                    <button class="seg-btn active" id="buyerCitizenBtn" type="button">
+                        <i class="fa-solid fa-user" aria-hidden="true"></i>
+                        سعر المواطن
+                    </button>
+                    <button class="seg-btn" id="buyerMilitaryBtn" type="button">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        سعر العسكري
+                    </button>
+                </div>
+            </div>
+
+            <section class="search-section">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="text" id="buyerSearchInput" placeholder="البحث عن قطعة...">
+                </div>
+            </section>
+
+            <section class="parts-grid" id="buyerPartsGrid"></section>
+
+            <div class="empty-state" id="buyerEmptyState">
+                <div class="empty-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
+                <p>لا توجد قطع مضافة</p>
+                <span>سيتم عرض القطع هنا عند إضافتها من الإدارة</span>
+            </div>
+        </section>
+
+        <section class="view" id="adminView" aria-label="واجهة الإدارة">
+            <div class="admin-login" id="adminLogin">
+                <h2 class="admin-title">
+                    <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                    دخول الإدارة
+                </h2>
+                <div class="form-group admin-login-form">
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i>
+                        <input type="password" id="adminPassword" placeholder="كلمة السر">
+                    </div>
+                    <label class="check-row">
+                        <input type="checkbox" id="showAdminPassword">
+                        إظهار كلمة السر
+                    </label>
+                    <button id="adminLoginBtn" class="btn-add" type="button">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        دخول
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-authed hidden" id="adminAuthed">
+                <section class="add-form">
+                    <div class="form-group">
+                        <div class="input-with-icon select-field">
+                            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                            <select id="partCategory" aria-label="الفئة">
+                                <option value="" selected>اختر الفئة</option>
+                                <option value="بدي">بدي</option>
+                                <option value="المركبه">المركبه</option>
+                                <option value="المكينه">المكينه</option>
+                                <option value="الاكزوز">الاكزوز</option>
+                                <option value="الكفرات">الكفرات</option>
+                                <option value="القير">القير</option>
+                            </select>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                            <input type="text" id="partName" placeholder="اسم القطعة" autocomplete="off">
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
+                            <input type="number" id="citizenPrice" placeholder="سعر المواطن" min="0" step="0.01">
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            <input type="number" id="militaryPrice" placeholder="سعر العسكري" min="0" step="0.01">
+                        </div>
+                        <button id="addBtn" class="btn-add" type="button">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            إضافة قطعة
+                        </button>
+                    </div>
+                </section>
+
+                <section class="search-section">
+                    <div class="filter-bar">
+                        <div class="input-with-icon select-field">
+                            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                            <select id="adminCategoryFilter" aria-label="تحديد الفئة">
+                                <option value="all" selected>كل الفئات</option>
+                                <option value="بدي">بدي</option>
+                                <option value="المركبه">المركبه</option>
+                                <option value="المكينه">المكينه</option>
+                                <option value="الاكزوز">الاكزوز</option>
+                                <option value="الكفرات">الكفرات</option>
+                                <option value="القير">القير</option>
+                            </select>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                            <input type="text" id="adminSearchInput" placeholder="البحث عن قطعة...">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="parts-grid" id="adminPartsGrid"></section>
+
+                <div class="empty-state" id="adminEmptyState">
+                    <div class="empty-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
+                    <p>لا توجد قطع مضافة</p>
+                    <span>أضف أول قطعة من النموذج أعلاه</span>
+                </div>
+
+                <footer class="summary" id="summary">
+                    <div class="total-count">
+                        <span class="label">عدد القطع:</span>
+                        <span class="value" id="totalCount">0</span>
+                    </div>
+                    <div class="total-price">
+                        <span class="label"><i class="fa-solid fa-user" aria-hidden="true"></i> إجمالي المواطن:</span>
+                        <span class="value" id="totalCitizenPrice">0</span>
+                        <span class="currency">$</span>
+                    </div>
+                    <div class="total-price">
+                        <span class="label"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> إجمالي العسكري:</span>
+                        <span class="value" id="totalMilitaryPrice">0</span>
+                        <span class="currency">$</span>
+                    </div>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
